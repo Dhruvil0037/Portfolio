@@ -28,10 +28,28 @@ export const jobs = [
   },
 ];
 
-export const skills =
-  "JavaScript,TypeScript,React,Next.js,Node.js,Python,FastAPI,Express,Redux,Zustand,Socket.io,GraphQL,RESTful APIs,Prisma ORM,MongoDB,PostgreSQL,MySQL,Three.js,TanStack Query,WebSockets,PHP,Laravel,NumPy,Pandas,AI/ML,LangChain,MCP,RAG,Apache,HTML,CSS,Tailwind CSS,Framer Motion,GSAP,Shadcn UI,Material UI,Git,GitHub,GitLab,Docker,SaaS development,Jest,Convex,Clerk".split(
-    ",",
-  );
+/** `main` skills get a logo from public/skills. The rest are one line under them. */
+export const skillGroups = [
+  {
+    name: "Frontend",
+    main: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Redux", "Zustand", "GSAP", "Framer Motion"],
+    also: ["TanStack Query", "Three.js", "Shadcn UI", "Material UI", "HTML", "CSS"],
+  },
+  {
+    name: "Backend",
+    main: ["Node.js", "Express", "FastAPI", "Socket.io", "GraphQL", "System design"],
+    also: ["RESTful APIs", "WebSockets", "PHP", "Laravel", "Apache", "Clerk"],
+  },
+  {
+    name: "Data",
+    main: ["MongoDB", "PostgreSQL", "MySQL", "Prisma ORM"],
+    also: ["Convex", "NumPy", "Pandas"],
+  },
+  { name: "AI", main: ["Python", "RAG", "MCP", "AI/ML"], also: [] },
+  { name: "Tools", main: ["Git", "GitHub", "Docker", "Jest"], also: ["GitLab", "SaaS development"] },
+];
+
+export const skills = skillGroups.flatMap(({ main, also }) => [...main, ...also]);
 
 /** Answered in full sentences, so a search engine or an AI assistant can quote one on its own. */
 export const questions = [
@@ -45,7 +63,7 @@ export const questions = [
   },
   {
     q: "Which technologies does Dhruvil use?",
-    a: "His core stack is Next.js, React, Node.js, Express and PostgreSQL. For AI work he uses Python, FastAPI, LangChain, RAG and MCP. He also works with MongoDB, MySQL, Socket.io, Docker and GSAP.",
+    a: "His core stack is Next.js, React, Node.js, Express and PostgreSQL. For AI work he uses Python, FastAPI, RAG and MCP. He also works with MongoDB, MySQL, Socket.io, Docker and GSAP.",
   },
   {
     q: "How much experience does Dhruvil have?",

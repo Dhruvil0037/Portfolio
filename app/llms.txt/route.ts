@@ -1,4 +1,4 @@
-import { jobs, questions, skills } from "@/lib/profile";
+import { jobs, questions, skillGroups } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { SITE_URL, contactEmail, links, person } from "@/lib/site";
 
@@ -23,7 +23,7 @@ ${[...jobs]
 
 ## Skills
 
-${skills.join(", ")}
+${skillGroups.map(({ name, main, also }) => `- ${name}: ${[...main, ...also].join(", ")}`).join("\n")}
 
 ## Questions
 

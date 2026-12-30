@@ -825,52 +825,107 @@ img {
 
 /* ---------- skills ---------- */
 #skills {
-  max-width: 1160px;
-  margin: 0 auto;
   padding: 40px 0 clamp(60px, 10vw, 140px);
 }
 #skills .big {
   margin: clamp(30px, 5vw, 64px) 0 0;
   text-align: center;
 }
-.sko {
-  min-height: 176px;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 10px;
-  margin: 6px 0 8px;
+.skh {
+  margin: 10px 0 26px;
   text-align: center;
-  font-size: 19px;
+  color: var(--soft);
 }
-.sko p {
-  font-weight: 600;
+.skg {
+  display: grid;
+  gap: 12px;
 }
-.sko div {
+.skc {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 14px;
+  border-radius: 26px;
+  background: var(--card);
 }
-.sko a {
+.skc h3,
+.skc > p {
+  padding: 0 5px;
+}
+.skc h3 {
+  font-size: 30px;
+}
+.skc ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.skc button {
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 5px 13px 5px 5px;
-  border-radius: 12px;
-  background: var(--band);
-  font-size: 16px;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
   font-weight: 600;
-  text-decoration: none;
-  animation: chip 0.45s calc(var(--i) * 0.05s) cubic-bezier(0.34, 1.6, 0.64, 1) backwards;
+  line-height: 1.15;
+  text-align: left;
+  transition: background 0.2s;
 }
-.sko img {
-  width: 46px;
-  height: 32px;
-  object-fit: cover;
-  object-position: top left;
-  border-radius: 8px;
+.skc button span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: #f1effb; /* The same in dark mode, because many logos are black. */
+}
+.skc img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+.skc [aria-pressed="true"] {
+  background: var(--g1);
+}
+.skc > p {
+  min-height: 3em;
+  margin-top: auto;
+  color: var(--soft);
+  font-size: 16px;
+}
+.skc > p span {
+  display: block;
+  animation: chip 0.35s var(--expo-out);
+}
+.skc b,
+.skc > p a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.skc > p a {
+  text-underline-offset: 4px;
+}
+[data-group="AI"] {
+  --soft: var(--onpop);
+  --ink: var(--onpop);
+  background: var(--pop);
+  color: var(--onpop);
+}
+[data-group="AI"] :focus-visible {
+  outline-color: var(--onpop);
+}
+[data-group="AI"] [aria-pressed="true"] {
+  background: color-mix(in srgb, var(--onpop) 20%, transparent);
+}
+@media (hover: hover) {
+  .skc button:hover:not([aria-pressed="true"]) {
+    background: color-mix(in srgb, currentColor 7%, transparent);
+  }
 }
 @keyframes chip {
   from {
@@ -879,42 +934,51 @@ img {
     opacity: 0;
   }
 }
-.skp {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-.skp button {
-  min-height: 48px;
-  padding: 11px 17px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--card);
-  box-shadow: 0 0 0 1.5px var(--line);
-  font-weight: 500;
-  transition:
-    background 0.25s,
-    color 0.25s;
-}
-.skp [aria-pressed="true"] {
-  background: var(--pop);
-  color: var(--onpop);
-  box-shadow: none;
-}
-@media (min-width: 861px) {
-  .sko {
-    min-height: 104px;
-    margin: 14px 0 26px;
+@media (min-width: 640px) and (max-width: 1179px) {
+  .skg {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .skp {
-    gap: 12px;
+  .skc:first-child {
+    grid-column: 1 / -1;
   }
-  .skp button {
-    padding: 14px 24px;
-    border-radius: 17px;
-    font-size: 22px;
+  .skc:first-child ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1180px) {
+  .skh {
+    margin-bottom: 38px;
+  }
+  .skg {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+  }
+  .skc {
+    grid-column: span 4;
+    gap: 24px;
+    padding: 30px 24px 24px;
+    border-radius: 32px;
+  }
+  .skc:nth-child(1) {
+    grid-column: span 7;
+  }
+  .skc:nth-child(2) {
+    grid-column: span 5;
+  }
+  .skc:nth-child(1) ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .skc h3 {
+    font-size: 38px;
+  }
+  .skc button {
+    min-height: 62px;
+    font-size: 17px;
+  }
+  .skc button span {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
   }
 }
 
