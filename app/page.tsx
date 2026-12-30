@@ -1,21 +1,38 @@
+import type { Metadata } from "next";
 import About from "@/components/about";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
-import Intro from "@/components/intro";
-import Projects from "@/components/projects";
-import SectionDivider from "@/components/section-divider";
+import Hero from "@/components/hero";
+import MessageBar from "@/components/message-bar";
+import Motion from "@/components/motion";
+import Opening from "@/components/opening";
+import ProjectWall from "@/components/project-wall";
+import ProjectWindow from "@/components/project-window";
+import SiteNav from "@/components/site-nav";
 import Skills from "@/components/skills";
+import { pageMeta, person } from "@/lib/site";
+
+export const metadata: Metadata = pageMeta("/", `${person.name} | ${person.role}, India`, person.summary);
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center px-4">
-      <Intro />
-      <SectionDivider />
-      <About />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Contact />
-    </main>
+    <>
+      <a className="skip" href="#projects">
+        Skip to projects
+      </a>
+      <Opening />
+      <SiteNav />
+      <main>
+        <Hero />
+        <About />
+        <ProjectWall />
+        <Skills />
+        <Experience />
+        <Contact />
+      </main>
+      <MessageBar />
+      <ProjectWindow />
+      <Motion />
+    </>
   );
 }

@@ -1,52 +1,67 @@
 "use client";
 
-import React from "react";
-import SectionHeading from "./section-heading";
-import { skillsData } from "@/lib/data";
-import { useSectionInView } from "@/lib/hooks";
-import { motion } from "framer-motion";
-
-const fadeInAnimationVariants = {
-  initial: {
-    opacity: 0,
-    y: 100,
-  },
-  animate: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.05 * index,
-    },
-  }),
-};
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { skills } from "@/lib/profile";
+import { imageOf, projects } from "@/lib/projects";
 
 export default function Skills() {
-  const { ref } = useSectionInView("Skills");
+  const [picked, setPicked] = useState<string | null>(null);
+  const pickedByHand = useRef(false);
+
+  // While you scroll, the motion code walks the selection along. It stops once you pick one yourself.
+  useEffect(() => {
+    const onWalk = (e: Event) => {
+      if (!pickedByHand.current) setPicked((e as CustomEvent<string | null>).detail);
+    };
+    addEventListener("skillwalk", onWalk);
+    return () => removeEventListener("skillwalk", onWalk);
+  }, []);
+
+  const used = projects.filter((p) => picked && p.skills.includes(picked));
 
   return (
-    <section
-      id="skills"
-      ref={ref}
-      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
-    >
-      <SectionHeading>My skills</SectionHeading>
-      <ul className="flex flex-wrap justify-center gap-2 text-lg text-gray-800">
-        {skillsData.map((skill, index) => (
-          <motion.li
-            className="bg-white borderBlack rounded-xl px-5 py-3 dark:bg-white/10 dark:text-white/80"
-            key={index}
-            variants={fadeInAnimationVariants}
-            initial="initial"
-            whileInView="animate"
-            viewport={{
-              once: true,
-            }}
-            custom={index}
-          >
-            {skill}
-          </motion.li>
-        ))}
-      </ul>
+    <section id="skills">
+      <div className="wrap">
+        <h2 className="big rise">My skills</h2>
+        <div className="sko">
+          {!picked && <p>Pick a skill to see where I used it.</p>}
+          {picked && !used.length && <p>{picked} is in my toolkit. Ask me about it.</p>}
+          {picked && used.length > 0 && (
+            <>
+              <p>{picked}, used in</p>
+              <div key={picked}>
+                {used.map((project, i) => (
+                  <a
+                    key={project.slug}
+                    href={`/projects/${project.slug}`}
+                    data-project={project.slug}
+                    style={{ "--i": i } as React.CSSProperties}
+                  >
+                    <Image src={imageOf(project)} alt="" width={92} height={64} sizes="46px" />
+                    {project.name}
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <ul className="skp">
+          {skills.map((skill) => (
+            <li key={skill} data-used={projects.some((p) => p.skills.includes(skill)) || undefined}>
+              <button
+                aria-pressed={skill === picked}
+                onClick={() => {
+                  pickedByHand.current = true;
+                  setPicked(skill === picked ? null : skill);
+                }}
+              >
+                {skill}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

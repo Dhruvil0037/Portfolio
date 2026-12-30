@@ -1,107 +1,48 @@
+# Dhruvil Dhamecha, portfolio
 
-# Personal Portfolio Website
+My portfolio. Project cards spiral into a 3D ring, the page zooms out from one project to all of them, and every project has its own case study.
 
-A modern and responsive portfolio website built with Next.js 13, TypeScript, and Tailwind CSS. Features a clean design, dark mode support, smooth animations, and a contact form.
+Live at [dhruvilportfolio.vercel.app](https://dhruvilportfolio.vercel.app)
 
-## 🚀 Features
+## Built with
 
-- **Responsive Design**: Fully responsive layout that works on all devices
-- **Dark Mode**: Toggle between light and dark themes
-- **Smooth Animations**: Powered by Framer Motion
-- **Contact Form**: Built-in email functionality using React Email & Resend
-- **TypeScript**: Full type safety
-- **Modern Tech Stack**: Next.js 13 with App Router
-- **Server Actions**: Utilizing Next.js server actions for form handling
-- **Tailwind CSS**: For styling and responsive design
-- **Section Navigation**: Active section tracking and smooth scrolling
-- **Context API**: For theme and active section management
+Next.js 16 (App Router), React 19, TypeScript, GSAP, Lenis, a small WebGL shader for the background, and Resend for the contact form. Styles are plain CSS.
 
-## 🛠️ Tech Stack
+## Run it
 
-- **Frontend Framework**: Next.js 13
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Email Service**: React Email & Resend
-- **Icons**: React Icons
-- **Timeline**: React Vertical Timeline Component
-- **Form Handling**: React Hook Form
-- **Notifications**: React Hot Toast
-- **Deployment**: Vercel
-
-## 📚 Project Structure
-
-```
-portfolio/
-├── app/                  # Next.js app directory
-├── components/          # React components
-├── context/            # React context providers
-├── lib/                # Utility functions and data
-├── public/             # Static assets
-├── email/             # Email templates
-└── actions/           # Server actions
-```
-
-## 🌟 Key Components
-
-- `Intro`: Hero section with personal introduction
-- `About`: Detailed about me section
-- `Projects`: Showcase of portfolio projects
-- `Skills`: Technical skills display
-- `Experience`: Work history timeline
-- `Contact`: Contact form with email integration
-- `Header`: Navigation header with active section highlighting
-- `ThemeSwitch`: Dark/light mode toggle
-
-## 🔧 Installation & Setup
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-```
-
-2. Install dependencies:
 ```bash
 npm install
-```
-
-3. Create a `.env.local` file in the root directory and add your Resend API key:
-```env
-RESEND_API_KEY=your_resend_api_key
-```
-
-4. Run the development server:
-```bash
+cp .env.example .env.local
 npm run dev
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+The site runs without any keys. The contact form needs two:
 
-## 🚀 Deployment
+| Variable         | What it does                           |
+| ---------------- | -------------------------------------- |
+| `RESEND_API_KEY` | Sends the contact form email           |
+| `CONTACT_EMAIL`  | The inbox that receives those messages |
 
-The project is configured for easy deployment on Vercel:
+The other variables in `.env.example` are optional.
 
-1. Push your code to GitHub
-2. Import your repository to Vercel
-3. Add your environment variables
-4. Deploy!
+## How it works
 
-## 📄 License
+- **Content first.** Every section and case study is server-rendered HTML. The motion code loads afterwards and animates what is already there, so the page reads fine without JavaScript.
+- **Projects open in place.** Clicking one grows it from its picture into a window, and the address changes to its real page. Sharing, reloading and the back button all work.
+- **Reduced motion is respected.** Visitors who ask for less motion get the same layout, standing still.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Where things are
 
-## 👤 Author
+| Folder        | What is in it                                             |
+| ------------- | --------------------------------------------------------- |
+| `lib/*.ts`    | All the content: projects, jobs, skills, questions, links |
+| `lib/motion/` | Animation, one file per part of the page                  |
+| `components/` | The sections                                              |
+| `app/`        | Pages, sitemap, robots, llms.txt and metadata             |
+| `actions/`    | The contact form's server action                          |
 
-**Dhruvil Dhamecha**
-- LinkedIn: [Dhruvil Dhamecha](https://www.linkedin.com/in/dhruvil-dhamecha-14939b258/)
-- GitHub: [@Dhruvil0037](https://github.com/Dhruvil0037)
+To add a project, add it to `lib/projects.ts` and put its screenshot in `public/projects/`. Past seven, the project wall zooms out a second time to show them all.
 
-## 🙏 Acknowledgments
+## License
 
-- Next.js Documentation
-- Tailwind CSS Documentation
-- Framer Motion Documentation
-- React Icons Library
-- React Email & Resend for email functionality
-
-Feel free to reach out if you have any questions or suggestions!
+[MIT](LICENSE)
