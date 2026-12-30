@@ -54,7 +54,12 @@ function SkillCard({ name, main, also }: (typeof skillGroups)[number]) {
               I break down real outages in my <a href={links.instagram}>system design videos</a>.
             </>
           )}
-          {picked && picked !== "System design" && !usedIn.length && (
+          {picked === "MongoDB" && !usedIn.length && (
+            <>
+              I used <b>MongoDB</b> in client apps at Elsner.
+            </>
+          )}
+          {picked && !["System design", "MongoDB"].includes(picked) && !usedIn.length && (
             <>
               <b>{picked}</b> is in my toolkit. Ask me about it.
             </>

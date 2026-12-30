@@ -7,7 +7,9 @@ export type Project = {
   /** Skills from lib/skills.ts that this project used. */
   skills: string[];
   role: string;
-  url: string;
+  /** Left out when there is nothing public to open. `note` then says why. */
+  url?: string;
+  note?: string;
   isCode?: boolean;
   why: string;
   did: string[];
@@ -15,8 +17,11 @@ export type Project = {
   description: string;
 };
 
-/** The first seven are featured. Add more below them and the page zooms out a second time to show all. */
-export const FEATURED = 7;
+/** The first eight are featured. Add more below them and the page zooms out a second time to show all. */
+export const FEATURED = 8;
+
+/** The opening has a start position for seven cards, so it shows the first seven. */
+export const IN_RING = 7;
 
 export const projects: Project[] = [
   {
@@ -25,24 +30,43 @@ export const projects: Project[] = [
     tagline: "An HR and project system your team can simply ask.",
     builtWith: "React, Node.js, Express, MySQL, MCP",
     skills: ["React", "Node.js", "Express", "MySQL", "MCP", "Tailwind CSS"],
-    role: "Product lead and engineer",
+    role: "Created it from scratch, on my own",
     url: "https://www.dayzen.io",
     why: "Booking a day off or finding out who is away meant hunting for the right screen. An assistant can skip the screen, as long as it follows the same rules.",
     did: [
-      "Lead product work across HR and project management",
-      "Built the MCP tools that connect it to AI assistants",
-      "Built geofenced attendance, field visits and remote work",
-      "Built the mobile app modules, push and over-the-air updates",
+      "Built the whole product, for many companies on one system",
+      "Built an assistant you can type or talk to",
+      "Made it stay within your role and ask before it changes anything",
+      "Built the MCP tools that connect it to Claude and ChatGPT",
     ],
     alt: "Dayzen dashboard with attendance, leave balance and team posts",
     description:
-      "Dayzen is an HR and project management system. Dhruvil Dhamecha leads product work on it and built the MCP tools that connect it to AI assistants.",
+      "Dayzen is a multi-tenant HR and project management SaaS with an AI assistant. Dhruvil Dhamecha created it from scratch, including the MCP tools that connect it to Claude and ChatGPT.",
+  },
+  {
+    slug: "capking",
+    name: "Capking",
+    tagline: "Drop in a video and it captions itself.",
+    builtWith: "Next.js, TypeScript, Python, FastAPI, Docker",
+    skills: ["Next.js", "React", "TypeScript", "Zustand", "Tailwind CSS", "Python", "FastAPI", "Docker", "AI/ML"],
+    role: "Everything, on my own",
+    url: "https://capking.rexiops.dev",
+    why: "Most caption tools struggle when people mix Hindi and English. This one is made for India first, Hinglish included.",
+    did: [
+      "Built the editor: captions, timeline, templates and undo",
+      "Built the speech service that times every word",
+      "Made the video export run inside the browser",
+      "Kept the video on your device and sent only its audio",
+    ],
+    alt: "Capking caption editor with Hinglish captions, templates and a timeline",
+    description:
+      "Capking is a caption editor for videos in Indian languages and Hinglish. Dhruvil Dhamecha built the editor, the speech service and the in-browser video export on his own.",
   },
   {
     slug: "squadexa",
     name: "Squadexa AI",
-    tagline: "AI writing tools used in 180+ countries.",
-    builtWith: "Next.js, Python, LangChain, RAG, GSAP",
+    tagline: "AI tools for writing and checking copy.",
+    builtWith: "Next.js, Python, RAG, GSAP",
     skills: ["Next.js", "Python", "RAG", "AI/ML", "GSAP"],
     role: "Full stack developer",
     url: "https://www.squadexa.ai",
@@ -54,13 +78,13 @@ export const projects: Project[] = [
     ],
     alt: "Squadexa AI home page",
     description:
-      "Squadexa AI is a set of AI writing tools used in 180+ countries. See how Dhruvil Dhamecha built its RAG pipelines, humaniser, plagiarism checker and AI detector.",
+      "Squadexa AI is a set of AI tools for writing and checking copy. See how Dhruvil Dhamecha built its RAG pipelines, humaniser, plagiarism checker and AI detector.",
   },
   {
     slug: "casa39",
     name: "Casa39",
     tagline: "A shopping assistant for an Italian home store.",
-    builtWith: "Next.js, Python, LangChain",
+    builtWith: "Next.js, Python",
     skills: ["Next.js", "Python", "AI/ML"],
     role: "Full stack developer",
     url: "https://www.casa39.it",
@@ -72,7 +96,43 @@ export const projects: Project[] = [
     ],
     alt: "Casa39 online store home page",
     description:
-      "An AI shopping assistant for the Italian home store Casa39, built by Dhruvil Dhamecha with Next.js, Python and LangChain. It guides shoppers from search to checkout.",
+      "An AI shopping assistant for the Italian home store Casa39, built by Dhruvil Dhamecha with Next.js and Python. It guides shoppers from search to checkout.",
+  },
+  {
+    slug: "voice-agent",
+    name: "Voice calling agent",
+    tagline: "An AI that answers the phone and knows the company.",
+    builtWith: "Python, Pipecat, RAG, speech to text, text to speech",
+    skills: ["Python", "RAG", "AI/ML"],
+    role: "Led the architecture, in a team",
+    note: "Internal, not released yet",
+    why: "Callers ask the same things again and again. An agent can answer them, as long as it is quick and doesn't make things up.",
+    did: [
+      "Designed how the call, speech and language model fit together",
+      "Used RAG so answers come from the company's documents",
+      "Planned what the model sees at each turn of a call",
+    ],
+    alt: "Diagram of a call: speech to text, a language model with company documents, then text to speech",
+    description:
+      "An internal AI agent that answers phone calls using a company's own documents. Dhruvil Dhamecha led its architecture, with speech to text, RAG and text to speech.",
+  },
+  {
+    slug: "ai-game-generator",
+    name: "AI Game Generator",
+    tagline: "Describe a game, then play it.",
+    builtWith: "Next.js, TypeScript, Three.js, PostgreSQL",
+    skills: ["Next.js", "React", "TypeScript", "PostgreSQL", "Tailwind CSS", "AI/ML"],
+    role: "Personal project",
+    note: "The code is private",
+    why: "Making even a small 3D game takes days of setup. Here you chat, and an AI agent writes the game while you watch.",
+    did: [
+      "The agent asks about the game before it builds",
+      "It writes and edits the files in a safe sandbox",
+      "The game runs live next to the chat",
+    ],
+    alt: "Illustration of the AI Game Generator, with a chat beside a 3D preview",
+    description:
+      "A personal project by Dhruvil Dhamecha: chat with an AI agent that writes a 3D browser game in a sandbox and runs it beside the chat.",
   },
   {
     slug: "soni-and-soni",
@@ -93,25 +153,6 @@ export const projects: Project[] = [
       "A law firm website with slot booking and two-way Google Calendar sync, built by Dhruvil Dhamecha with Next.js and MySQL.",
   },
   {
-    slug: "learnexik",
-    name: "Learnexik",
-    tagline: "A course platform for teachers and students.",
-    builtWith: "MongoDB, Express, React, Node.js",
-    skills: ["MongoDB", "Express", "React", "Node.js", "Redux"],
-    role: "Everything, on my own",
-    url: "https://github.com/Dhruvil0037/Learnexik",
-    isCode: true,
-    why: "My own project, built to learn how payments, video and progress tracking fit together.",
-    did: [
-      "Teachers create courses and upload lectures",
-      "Students buy a course and pick up where they left off",
-      "Separate access for teachers and students",
-    ],
-    alt: "Learnexik course platform home page",
-    description:
-      "Learnexik is an open source course platform for teachers and students, built by Dhruvil Dhamecha with MongoDB, Express, React and Node.js.",
-  },
-  {
     slug: "cormidect",
     name: "Cormidect",
     tagline: "Community chat with live voice and video.",
@@ -125,24 +166,6 @@ export const projects: Project[] = [
     alt: "Cormidect video call",
     description:
       "Cormidect is an open source community chat app with live voice and video, built by Dhruvil Dhamecha with Next.js, Socket.io, PostgreSQL and LiveKit.",
-  },
-  {
-    slug: "kartipr",
-    name: "KartIPR",
-    tagline: "A marketplace for patents, trademarks and copyrights.",
-    builtWith: "Next.js, MySQL, Zustand",
-    skills: ["Next.js", "MySQL", "Zustand", "Tailwind CSS", "Framer Motion"],
-    role: "Full stack developer",
-    url: "https://www.kartipr.com",
-    why: "People own ideas they never use, and others are looking to buy them.",
-    did: [
-      "Built the marketplace to buy, sell and license IP",
-      "Built listing management and lead tracking",
-      "Built analytics and the blog editor",
-    ],
-    alt: "KartIPR marketplace home page",
-    description:
-      "KartIPR is a marketplace to buy, sell and license patents, trademarks and copyrights, built by Dhruvil Dhamecha with Next.js and MySQL.",
   },
 ];
 

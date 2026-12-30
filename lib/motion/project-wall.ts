@@ -11,7 +11,7 @@ type View = { x: number; y: number; scale: number };
 
 /**
  * Starts inside one project and zooms out to the featured ones.
- * With more than the featured seven, it zooms out a second time to show them all.
+ * With more than the featured ones, it zooms out a second time to show them all.
  */
 export function projectWall(calm: boolean) {
   const stage = $(".wl");

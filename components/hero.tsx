@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FEATURED, imageOf, projects } from "@/lib/projects";
+import { IN_RING, imageOf, projects } from "@/lib/projects";
 import ProfileLinks from "./profile-links";
 
 const FINGERS = ["M41 58L33 25", "M52 54L49 15", "M63 55L66 18", "M73 60L82 31"];
@@ -38,7 +38,7 @@ export default function Hero() {
     <section id="home">
       <div className="scene">
         <div id="ring">
-          {projects.slice(0, FEATURED).map((project) => (
+          {projects.slice(0, IN_RING).map((project) => (
             <a
               key={project.slug}
               className="fly"

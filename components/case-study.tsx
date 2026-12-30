@@ -95,9 +95,13 @@ export default function CaseStudy({ project, dialog }: Props) {
           <h1 className="cs-title">{project.name}</h1>
           <p className="pl">{project.tagline}</p>
           <div className="pa">
-            <a className="btn" href={project.url}>
-              {project.isCode ? "Read the code" : "Visit the site"}
-            </a>
+            {project.url ? (
+              <a className="btn" href={project.url}>
+                {project.isCode ? "Read the code" : "Visit the site"}
+              </a>
+            ) : (
+              <p>{project.note}</p>
+            )}
             <dl>
               <div>
                 <dt>My role</dt>
@@ -116,7 +120,7 @@ export default function CaseStudy({ project, dialog }: Props) {
             <i />
             <i />
             <i />
-            <span>{project.url.replace(/^https?:\/\/(www\.)?/, "")}</span>
+            <span>{project.url?.replace(/^https?:\/\/(www\.)?/, "") ?? project.name}</span>
           </div>
           <div className="vp">
             <Image
