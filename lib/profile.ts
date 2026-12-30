@@ -3,7 +3,7 @@ export const statement =
 
 export const facts = [
   { title: "Created Dayzen from scratch", detail: "at Squadkin in Ahmedabad" },
-  { title: "2+ years building for clients", detail: "in India, Italy and beyond" },
+  { title: "2.5+ years building for clients", detail: "in India, Italy and beyond" },
   { title: "Open to remote roles", detail: "B.Tech in IT, 8.7 CGPA" },
 ];
 
@@ -38,12 +38,22 @@ export const skillGroups = [
   {
     name: "Backend",
     main: ["Node.js", "Express", "FastAPI", "Socket.io", "GraphQL", "System design"],
-    also: ["Multi-tenant SaaS", "RESTful APIs", "WebSockets", "PHP", "Laravel", "Apache", "Clerk"],
+    also: [
+      "Multi-tenant SaaS",
+      "Razorpay",
+      "Stripe",
+      "RESTful APIs",
+      "WebSockets",
+      "PHP",
+      "Laravel",
+      "Apache",
+      "Clerk",
+    ],
   },
   {
     name: "Data",
     main: ["MongoDB", "PostgreSQL", "MySQL", "Prisma ORM"],
-    also: ["Convex", "NumPy", "Pandas"],
+    also: ["Redis", "Convex", "NumPy", "Pandas"],
   },
   { name: "AI", main: ["Python", "RAG", "MCP", "AI/ML"], also: ["voice agents", "Pipecat", "context engineering"] },
   { name: "Tools", main: ["Git", "GitHub", "Docker", "Jest"], also: ["Claude Code", "Codex", "Antigravity", "GitLab"] },
@@ -59,7 +69,7 @@ export const questions = [
   },
   {
     q: "What does Dhruvil build?",
-    a: "He builds AI products, real-time systems and fast Next.js apps. His work includes Dayzen, the Capking caption editor, the Squadexa AI writing tools, a shopping assistant for the Italian store Casa39, and a voice calling agent.",
+    a: "He builds AI products, real-time systems and fast Next.js apps. His work includes Dayzen, the Capking caption editor, the Squadexa AI writing tools, a shopping assistant for the Italian store Casa39, a voice calling agent, and Nimbus, an Instagram and WhatsApp automation tool.",
   },
   {
     q: "Which technologies does Dhruvil use?",
@@ -67,7 +77,7 @@ export const questions = [
   },
   {
     q: "How much experience does Dhruvil have?",
-    a: "He has 2+ years of professional experience. He started as an intern at Elsner Technologies in January 2024, became an associate software developer there, and joined Squadkin as a senior full stack developer in April 2025.",
+    a: "He has 2.5+ years of professional experience. He started as an intern at Elsner Technologies in January 2024, became an associate software developer there, and joined Squadkin as a senior full stack developer in April 2025.",
   },
   {
     q: "Is Dhruvil available for remote work?",

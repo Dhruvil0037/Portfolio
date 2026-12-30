@@ -17,8 +17,8 @@ export type Project = {
   description: string;
 };
 
-/** The first eight are featured. Add more below them and the page zooms out a second time to show all. */
-export const FEATURED = 8;
+/** The first nine are featured. Add more below them and the page zooms out a second time to show all. */
+export const FEATURED = 9;
 
 /** The opening has a start position for seven cards, so it shows the first seven. */
 export const IN_RING = 7;
@@ -28,8 +28,8 @@ export const projects: Project[] = [
     slug: "dayzen",
     name: "Dayzen",
     tagline: "An HR and project system your team can simply ask.",
-    builtWith: "React, Node.js, Express, MySQL, MCP",
-    skills: ["React", "Node.js", "Express", "MySQL", "MCP", "Tailwind CSS"],
+    builtWith: "React, Node.js, Express, PostgreSQL, MCP",
+    skills: ["React", "Node.js", "Express", "PostgreSQL", "MCP", "Tailwind CSS"],
     role: "Created it from scratch, on my own",
     url: "https://www.dayzen.io",
     why: "Booking a day off or finding out who is away meant hunting for the right screen. An assistant can skip the screen, as long as it follows the same rules.",
@@ -130,9 +130,28 @@ export const projects: Project[] = [
       "It writes and edits the files in a safe sandbox",
       "The game runs live next to the chat",
     ],
-    alt: "Illustration of the AI Game Generator, with a chat beside a 3D preview",
+    alt: "AI Game Generator start screen with a box to describe a game",
     description:
       "A personal project by Dhruvil Dhamecha: chat with an AI agent that writes a 3D browser game in a sandbox and runs it beside the chat.",
+  },
+  {
+    slug: "nimbus",
+    name: "Nimbus",
+    tagline: "Answers Instagram comments with a message.",
+    builtWith: "Next.js, Express, TypeScript, PostgreSQL, Redis",
+    skills: ["Next.js", "React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Docker"],
+    role: "Everything, on my own",
+    note: "Internal, not online",
+    why: 'People comment "price?" and then wait for hours. This replies in their messages as soon as they ask.',
+    did: [
+      "Built the automation builder with a live phone preview",
+      "Built a queue that sends within Instagram's limits",
+      "Made sure nobody gets the same message twice",
+      "Added WhatsApp replies and broadcasts",
+    ],
+    alt: "Nimbus automation builder with a phone preview of the reply",
+    description:
+      "Nimbus is an internal tool that turns Instagram comments and WhatsApp keywords into automatic replies, built by Dhruvil Dhamecha with Next.js, Express, PostgreSQL and Redis.",
   },
   {
     slug: "soni-and-soni",
