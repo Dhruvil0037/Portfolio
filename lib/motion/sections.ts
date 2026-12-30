@@ -28,12 +28,12 @@ export function about() {
     autoSplit: true,
     onSplit: ({ words }) => {
       // Dimmed up front: this can run again when the font arrives, and unread words must stay dim.
-      gsap.set(words, { opacity: 0.14 });
+      gsap.set(words, { opacity: 0.28 });
       return gsap.to(words, {
         opacity: 1,
         stagger: 0.1,
         ease: "none",
-        scrollTrigger: { trigger: ".say", start: "top 78%", end: "bottom 48%", scrub: 0.6 },
+        scrollTrigger: { trigger: ".say", start: "top 78%", end: "bottom 62%", scrub: 0.6 },
       });
     },
   });
@@ -62,7 +62,7 @@ export function skillPills({ signal }: Scope) {
   });
 
   // The selection walks through the skills that have a project behind them.
-  const used = items.filter((item) => item.dataset.used).map((item) => item.textContent);
+  const used = items.filter((item) => item.dataset.used && !item.hidden).map((item) => item.textContent);
   let sent: string | null = null;
   const walkTo = (skill: string | null) => {
     if (skill !== sent) window.dispatchEvent(new CustomEvent("skillwalk", { detail: (sent = skill) }));

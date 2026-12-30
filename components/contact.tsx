@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { links, person } from "@/lib/site";
+import { contactEmail, links, person } from "@/lib/site";
 import ContactForm from "./contact-form";
 import ProfileLinks from "./profile-links";
 
@@ -17,7 +17,7 @@ const nameText = { x: 500, y: 245, textAnchor: "middle" } as const;
 function GiantName() {
   return (
     <div className="wd" aria-hidden="true">
-      <svg viewBox="0 0 1000 290">
+      <svg viewBox="0 26 1000 158">
         <defs>
           <clipPath id="name-shape">
             <text {...nameText}>Dhruvil</text>
@@ -59,11 +59,15 @@ export default function Contact() {
       <div className="wrap in">
         <div>
           <h2 className="h2c">Let&apos;s build something</h2>
+          {contactEmail && (
+            <a className="mail" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
+          )}
           <ProfileLinks />
         </div>
         <ContactForm />
       </div>
-      <GiantName />
       <footer className="wrap foot">
         <span>
           © {new Date().getFullYear()} {person.name}
@@ -71,6 +75,7 @@ export default function Contact() {
         <Link href="/about">Questions about me</Link>
         <a href={links.instagram}>System design videos</a>
       </footer>
+      <GiantName />
     </section>
   );
 }

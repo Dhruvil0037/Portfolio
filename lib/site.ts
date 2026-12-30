@@ -10,6 +10,9 @@ export const person = {
     "Dhruvil Dhamecha is a senior full stack developer in Ahmedabad, India. He builds AI products, real-time systems and fast Next.js apps, and is open to remote roles.",
 };
 
+/** Shown on the page and used by the contact form. Set in Vercel, so it can change without a commit. */
+export const contactEmail = process.env.CONTACT_EMAIL ?? "";
+
 export const links = {
   cv: "/CV.pdf",
   linkedin: "https://www.linkedin.com/in/dhruvil-dhamecha-14939b258/",

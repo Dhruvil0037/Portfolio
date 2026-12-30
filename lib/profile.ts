@@ -28,6 +28,24 @@ export const jobs = [
   },
 ];
 
+/** Shown first. The rest open with a button. */
+export const mainSkills = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Express",
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "MySQL",
+  "MongoDB",
+  "Socket.io",
+  "LangChain",
+  "MCP",
+  "RAG",
+];
+
 export const skills =
   "JavaScript,TypeScript,React,Next.js,Node.js,Python,FastAPI,Express,Redux,Zustand,Socket.io,GraphQL,RESTful APIs,Prisma ORM,MongoDB,PostgreSQL,MySQL,Three.js,TanStack Query,WebSockets,PHP,Laravel,NumPy,Pandas,AI/ML,LangChain,MCP,RAG,Apache,HTML,CSS,Tailwind CSS,Framer Motion,GSAP,Shadcn UI,Material UI,Git,GitHub,GitLab,Docker,SaaS development,Jest,Convex,Clerk".split(
     ",",

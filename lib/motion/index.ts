@@ -125,6 +125,7 @@ export function startMotion() {
   mark();
 
   addEventListener("scroll", mark, { ...on, passive: true });
+  addEventListener("layoutchange", () => ScrollTrigger.refresh(), on);
   addEventListener("overlay", (e) => ((e as CustomEvent<boolean>).detail ? lenis?.stop() : lenis?.start()), on);
   document.addEventListener(
     "click",
