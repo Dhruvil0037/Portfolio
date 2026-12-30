@@ -59,7 +59,7 @@ export const projectGraph = (project: Project) => ({
       url: absolute(`/projects/${project.slug}`),
       image: absolute(`${imageOf(project)}-1400.webp`),
       keywords: project.builtWith,
-      ...(project.isCode ? { codeRepository: project.url } : { sameAs: project.url }),
+      ...(project.url && (project.isCode ? { codeRepository: project.url } : { sameAs: project.url })),
       [project.isCode ? "author" : "contributor"]: {
         "@id": PERSON_ID,
         "@type": "Person",

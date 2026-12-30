@@ -4,6 +4,14 @@ const config: NextConfig = {
   poweredByHeader: false,
   // Images are made ahead of time by scripts/images.mjs, so no visitor waits for a resize.
   images: { loader: "custom", loaderFile: "./lib/image-loader.ts", imageSizes: [160], deviceSizes: [480, 960, 1400] },
+  // Projects that are no longer shown.
+  async redirects() {
+    return ["kartipr", "learnexik"].map((slug) => ({
+      source: `/projects/${slug}`,
+      destination: "/#projects",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       {
