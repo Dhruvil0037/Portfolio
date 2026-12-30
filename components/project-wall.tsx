@@ -22,7 +22,10 @@ export default function ProjectWall() {
                 height={933}
                 sizes={i ? "(max-width: 860px) 50vw, 33vw" : "100vw"}
               />
-              <span>{project.name}</span>
+              <span>
+                {project.name}
+                <small>{project.tagline}</small>
+              </span>
             </a>
           ))}
         </div>

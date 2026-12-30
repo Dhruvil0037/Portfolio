@@ -9,8 +9,7 @@ export default function About() {
         <div className="facts">
           {facts.map(({ title, detail }) => (
             <div key={title}>
-              <strong>{title}</strong>
-              {detail}
+              <strong>{title}</strong> <span>{detail}</span>
             </div>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { jobs, questions, skills } from "@/lib/profile";
 import { projects } from "@/lib/projects";
-import { SITE_URL, links, person } from "@/lib/site";
+import { SITE_URL, contactEmail, links, person } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -31,6 +31,7 @@ ${questions.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
 
 ## Links
 
+- Email: ${contactEmail}
 - [Contact form](${SITE_URL}/#contact)
 - [CV](${SITE_URL}${links.cv})
 - [LinkedIn](${links.linkedin})

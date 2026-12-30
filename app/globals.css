@@ -116,11 +116,11 @@ img {
   padding: 0 20px;
 }
 .big {
-  font-size: clamp(44px, 12vw, 128px);
+  font-size: clamp(40px, 8vw, 88px);
   padding-bottom: 0.06em;
 }
 .h2c {
-  font-size: clamp(48px, 7.4vw, 118px);
+  font-size: clamp(40px, 5.8vw, 82px);
 }
 .vh {
   position: absolute;
@@ -495,6 +495,22 @@ img {
   border-radius: 14px;
   box-shadow: 0 26px 50px -20px rgb(20 10 70 / 0.5);
 }
+/* Seen from behind, a card is plain colour instead of a mirrored screenshot. */
+.fly {
+  transform-style: preserve-3d;
+}
+.fly::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9d8dff, #503ef0);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+.fly img {
+  backface-visibility: hidden;
+}
 .ready .fly {
   pointer-events: auto;
 }
@@ -576,7 +592,7 @@ img {
   }
 }
 .hello h1 {
-  font-size: clamp(46px, 9.2vw, 142px);
+  font-size: clamp(44px, 7.8vw, 116px);
   line-height: 0.94;
 }
 .hello > p {
@@ -605,7 +621,7 @@ img {
   bottom: max(9vh, 108px);
   visibility: hidden;
   text-align: center;
-  font-size: clamp(32px, 5vw, 72px);
+  font-size: clamp(30px, 4vw, 56px);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.02;
@@ -688,8 +704,8 @@ img {
   padding: 40px 0 clamp(80px, 14vw, 200px);
 }
 .say {
-  max-width: 16.5em;
-  font-size: clamp(34px, 5.4vw, 82px);
+  max-width: 21em;
+  font-size: clamp(28px, 3.9vw, 58px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.12;
@@ -800,10 +816,10 @@ img {
 @media (min-width: 861px) {
   .wl .big {
     top: 92px;
-    font-size: clamp(60px, 8vh, 96px);
+    font-size: clamp(48px, 7vh, 76px);
   }
   .ct2 {
-    top: calc(100px + clamp(60px, 8vh, 96px) * 1.02);
+    top: calc(100px + clamp(48px, 7vh, 76px) * 1.02);
   }
 }
 
@@ -904,6 +920,7 @@ img {
 
 /* ---------- experience ---------- */
 #experience {
+  overflow-x: clip; /* Jobs slide in from the side, which made tablets scroll sideways. */
   padding: 40px 0 clamp(90px, 13vw, 190px);
 }
 .road {
@@ -931,7 +948,7 @@ img {
   padding-bottom: 10px;
 }
 .stop h3 {
-  font-size: clamp(28px, 3.6vw, 52px);
+  font-size: clamp(25px, 2.7vw, 38px);
 }
 .stop .at {
   margin: 10px 0 6px;
@@ -953,22 +970,12 @@ img {
 
 /* ---------- contact ---------- */
 #contact {
-  --w1: #ffffff;
-  --w2: #ffb9c5;
-  --w3: #cbc2ff;
-  --w4: #ffd9a8;
   position: relative;
   overflow: hidden;
   padding: 104px 0 calc(20px + env(safe-area-inset-bottom));
   border-radius: 36px 36px 0 0;
   background: var(--pop);
   color: var(--onpop);
-}
-[data-mode="dark"] #contact {
-  --w1: #15122b;
-  --w2: #8c2355;
-  --w3: #3b28c4;
-  --w4: #7a2a86;
 }
 .in {
   display: grid;
@@ -1020,24 +1027,6 @@ img {
 }
 .kf button[aria-disabled="true"] {
   opacity: 0.7;
-}
-.wd {
-  margin-top: 20px;
-  touch-action: pan-y;
-}
-.wd svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.wd text {
-  font:
-    600 292px var(--font),
-    sans-serif;
-  letter-spacing: -0.05em;
-}
-.unlit {
-  fill: color-mix(in srgb, var(--onpop) 16%, transparent);
 }
 .foot {
   display: flex;
@@ -1161,11 +1150,11 @@ img {
   pointer-events: none;
 }
 .cs-title {
-  font-size: clamp(54px, 10.5vw, 170px);
+  font-size: clamp(46px, 8vw, 118px);
   padding-bottom: 0.08em;
 }
 .cs-h {
-  font-size: clamp(30px, 3.8vw, 58px);
+  font-size: clamp(27px, 3vw, 44px);
 }
 .pb {
   position: sticky;
@@ -1206,7 +1195,7 @@ img {
 .pl {
   max-width: 22em;
   margin-top: 6px;
-  font-size: clamp(21px, 2.6vw, 38px);
+  font-size: clamp(20px, 2.1vw, 30px);
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.25;
@@ -1284,7 +1273,7 @@ img {
 .pw p {
   max-width: 19em;
   margin-top: 16px;
-  font-size: clamp(28px, 4.2vw, 66px);
+  font-size: clamp(24px, 3.2vw, 46px);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.16;
@@ -1464,7 +1453,7 @@ img {
 .nx strong {
   display: block;
   padding-bottom: 0.08em;
-  font-size: clamp(42px, 8vw, 130px);
+  font-size: clamp(36px, 6vw, 88px);
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1.05;
@@ -1584,5 +1573,37 @@ img {
   .dip {
     height: auto;
     position: static;
+  }
+}
+
+/* ---------- additions ---------- */
+.facts span {
+  display: block;
+}
+.mail {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: clamp(19px, 1.8vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.wg small {
+  display: none;
+}
+@media (min-width: 861px) {
+  .wg span {
+    border-radius: calc(12px * var(--k, 1));
+    padding: calc(8px * var(--k, 1)) calc(12px * var(--k, 1));
+    white-space: normal;
+    line-height: 1.25;
+    right: calc(8px * var(--k, 1));
+  }
+  .wg small {
+    display: block;
+    font-size: calc(13px * var(--k, 1));
+    font-weight: 500;
+    color: var(--soft);
   }
 }

@@ -68,7 +68,7 @@ export function startMotion() {
         skillPills(scope);
       }
       timeline(calm);
-      if (!calm) contact(scope);
+      if (!calm) contact();
     });
     release = () => {
       abort.abort();
