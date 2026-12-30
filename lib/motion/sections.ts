@@ -1,7 +1,6 @@
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { $, $$, type Scope, canHover, lerp } from "./utils";
+import { $, $$, lerp } from "./utils";
 
 /** Big headings rise letter by letter. */
 export function headings() {
@@ -47,69 +46,17 @@ export function about() {
   });
 }
 
-export function skillPills({ signal }: Scope) {
-  const list = $(".skp");
-  const items = $$("li", list);
-  const pills = items.map((item) => item.firstElementChild as HTMLElement);
-
-  gsap.from(items, {
-    y: 100,
+export function skillCards() {
+  gsap.from(".skc", {
+    y: 90,
     opacity: 0,
-    stagger: 0.05,
-    duration: 0.5,
-    ease: "back.out(1.4)",
-    scrollTrigger: { trigger: list, start: "top 88%", end: "top 42%", scrub: 0.5 },
+    stagger: 0.12,
+    duration: 0.6,
+    ease: "power3.out",
+    scrollTrigger: { trigger: ".skg", start: "top 90%", end: "top 40%", scrub: 0.5 },
   });
-
-  // The selection walks through the skills that have a project behind them.
-  const used = items.filter((item) => item.dataset.used).map((item) => item.textContent);
-  let sent: string | null = null;
-  const walkTo = (skill: string | null) => {
-    if (skill !== sent) window.dispatchEvent(new CustomEvent("skillwalk", { detail: (sent = skill) }));
-  };
-  ScrollTrigger.create({
-    trigger: list,
-    start: "top 45%",
-    end: "bottom 45%",
-    onUpdate: ({ progress, isActive }) =>
-      isActive && walkTo(used[Math.min(used.length - 1, Math.floor(progress * used.length))]),
-    onLeaveBack: () => walkTo(null),
-  });
-
-  if (!canHover()) return;
-  let centres: [number, number][] = [];
-  list.addEventListener(
-    "pointerenter",
-    () => (centres = items.map((el) => [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2])),
-    { signal },
-  );
-  list.addEventListener(
-    "pointermove",
-    (e) => {
-      const box = list.getBoundingClientRect();
-      centres.forEach(([x, y], i) => {
-        const dx = x - (e.clientX - box.x);
-        const dy = y - (e.clientY - box.y);
-        const near = Math.max(0, 1 - Math.hypot(dx, dy) / 170);
-        gsap.to(pills[i], {
-          scale: 1 + near * 0.16,
-          x: dx * near * 0.1,
-          y: -near * 9,
-          duration: 0.3,
-          overwrite: "auto",
-        });
-      });
-    },
-    { signal },
-  );
-  list.addEventListener(
-    "pointerleave",
-    () => gsap.to(pills, { scale: 1, x: 0, y: 0, duration: 0.7, ease: "elastic.out(1,.55)", overwrite: "auto" }),
-    { signal },
-  );
 }
 
-/** A curved line that draws itself past each job. On phones it runs straight down the side. */
 export function timeline(calm: boolean) {
   const road = $(".road");
   const stops = $$(".stop", road);

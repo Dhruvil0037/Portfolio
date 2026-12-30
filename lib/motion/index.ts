@@ -6,7 +6,7 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import { heroEntrance, heroScroll } from "./hero";
 import { projectWall } from "./project-wall";
-import { about, contact, headings, skillPills, timeline } from "./sections";
+import { about, contact, headings, skillCards, timeline } from "./sections";
 import { $, $$, type Scope, prefersCalm } from "./utils";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MotionPathPlugin);
@@ -65,7 +65,7 @@ export function startMotion() {
       projectWall(calm);
       if (!calm) {
         headings();
-        skillPills(scope);
+        skillCards();
       }
       timeline(calm);
       if (!calm) contact();

@@ -1,66 +1,87 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { skills } from "@/lib/profile";
-import { imageOf, projects } from "@/lib/projects";
+import { Fragment, useState } from "react";
+import { skillGroups } from "@/lib/profile";
+import { type Project, projects } from "@/lib/projects";
+import { links } from "@/lib/site";
+
+const logoOf = (skill: string) => `/skills/${skill.toLowerCase().replace(/[^a-z0-9]/g, "")}.svg`;
+
+/** What goes between items in a sentence: "a, b and c". */
+const joint = (i: number, length: number) => (i === 0 ? "" : i === length - 1 ? " and " : ", ");
+const sentence = (items: string[]) => items.map((item, i) => joint(i, items.length) + item).join("");
+
+function ProjectLinks({ list }: { list: Project[] }) {
+  return list.map((project, i) => (
+    <Fragment key={project.slug}>
+      {joint(i, list.length)}
+      <a href={`/projects/${project.slug}`} data-project={project.slug}>
+        {project.name}
+      </a>
+    </Fragment>
+  ));
+}
+
+function SkillCard({ name, main, also }: (typeof skillGroups)[number]) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const usedIn = projects.filter((p) => (picked ? p.skills.includes(picked) : main.some((s) => p.skills.includes(s))));
+
+  return (
+    <div className="skc" data-group={name}>
+      <h3>{name}</h3>
+      <ul>
+        {main.map((skill) => (
+          <li key={skill}>
+            <button aria-pressed={skill === picked} onClick={() => setPicked(skill === picked ? null : skill)}>
+              <span>
+                <Image src={logoOf(skill)} alt="" width={28} height={28} unoptimized />
+              </span>
+              {skill}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p aria-live="polite">
+        <span key={picked}>
+          {picked && usedIn.length > 0 && (
+            <>
+              <b>{picked}</b> is in <ProjectLinks list={usedIn} />.
+            </>
+          )}
+          {picked === "System design" && (
+            <>
+              I break down real outages in my <a href={links.instagram}>system design videos</a>.
+            </>
+          )}
+          {picked && picked !== "System design" && !usedIn.length && (
+            <>
+              <b>{picked}</b> is in my toolkit. Ask me about it.
+            </>
+          )}
+          {!picked && also.length > 0 && `Also ${sentence(also)}.`}
+          {!picked && !also.length && (
+            <>
+              Built into <ProjectLinks list={usedIn} />.
+            </>
+          )}
+        </span>
+      </p>
+    </div>
+  );
+}
 
 export default function Skills() {
-  const [picked, setPicked] = useState<string | null>(null);
-  const pickedByHand = useRef(false);
-
-  // While you scroll, the motion code walks the selection along. It stops once you pick one yourself.
-  useEffect(() => {
-    const onWalk = (e: Event) => {
-      if (!pickedByHand.current) setPicked((e as CustomEvent<string | null>).detail);
-    };
-    addEventListener("skillwalk", onWalk);
-    return () => removeEventListener("skillwalk", onWalk);
-  }, []);
-
-  const used = projects.filter((p) => picked && p.skills.includes(picked));
-
   return (
     <section id="skills">
       <div className="wrap">
         <h2 className="big rise">My skills</h2>
-        <div className="sko">
-          {!picked && <p>Pick a skill to see where I used it.</p>}
-          {picked && !used.length && <p>{picked} is in my toolkit. Ask me about it.</p>}
-          {picked && used.length > 0 && (
-            <>
-              <p>{picked}, used in</p>
-              <div key={picked}>
-                {used.map((project, i) => (
-                  <a
-                    key={project.slug}
-                    href={`/projects/${project.slug}`}
-                    data-project={project.slug}
-                    style={{ "--i": i } as React.CSSProperties}
-                  >
-                    <Image src={imageOf(project)} alt="" width={92} height={64} sizes="46px" />
-                    {project.name}
-                  </a>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-        <ul className="skp">
-          {skills.map((skill) => (
-            <li key={skill} data-used={projects.some((p) => p.skills.includes(skill)) || undefined}>
-              <button
-                aria-pressed={skill === picked}
-                onClick={() => {
-                  pickedByHand.current = true;
-                  setPicked(skill === picked ? null : skill);
-                }}
-              >
-                {skill}
-              </button>
-            </li>
+        <p className="skh">Pick one to see where I used it.</p>
+        <div className="skg">
+          {skillGroups.map((group) => (
+            <SkillCard key={group.name} {...group} />
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
