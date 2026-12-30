@@ -1,46 +1,42 @@
 "use server";
 
-import React from "react";
 import { Resend } from "resend";
-import { validateString, getErrorMessage } from "@/lib/utils";
-import ContactFormEmail from "@/email/contact-form-email";
+import { contactEmail } from "@/email/contact-email";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+export type SendResult = { status: "idle" | "sent" | "error"; message: string; field?: "email" | "message" };
 
-export const sendEmail = async (formData: FormData) => {
-  const senderEmail = formData.get("senderEmail");
-  const message = formData.get("message");  
+const FAILED: SendResult = { status: "error", message: "That didn't send. Please message me on LinkedIn instead." };
 
-  if (!validateString(senderEmail, 500)) {
-    return {
-      error: "Invalid sender email",
-    };
+export async function sendEmail(_previous: SendResult, form: FormData): Promise<SendResult> {
+  // People never see this field, so anything in it came from a bot.
+  if (form.get("website")) return { status: "sent", message: "Message sent. I'll reply by email." };
+
+  const email = String(form.get("email") ?? "").trim();
+  const message = String(form.get("message") ?? "").trim();
+
+  if (email.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return { status: "error", field: "email", message: "Enter an email I can reply to, like name@company.com" };
+  if (!message) return { status: "error", field: "message", message: "Write a line or two so I know what it is about" };
+  if (message.length > 5000) return { status: "error", field: "message", message: "Keep it under 5,000 characters" };
+
+  const { RESEND_API_KEY, CONTACT_EMAIL, CONTACT_FROM } = process.env;
+  if (!RESEND_API_KEY || !CONTACT_EMAIL) {
+    console.error("Contact form: set RESEND_API_KEY and CONTACT_EMAIL");
+    return FAILED;
   }
-  if (!validateString(message, 5000)) {
-    return {
-      error: "Invalid message",
-    };
-  }
 
-  let data;
   try {
-    data = await resend.emails.send({
-      from: "Contact Form <onboarding@resend.dev>",
-      to: "dhruvildhamecha2003@gmail.com",
-      subject: "Message from contact form",
-      reply_to: senderEmail,
-      react: React.createElement(ContactFormEmail, {
-        message: message,
-        senderEmail: senderEmail,
-      }),
+    const { error } = await new Resend(RESEND_API_KEY).emails.send({
+      from: CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
+      to: CONTACT_EMAIL,
+      replyTo: email,
+      subject: `Portfolio message from ${email}`,
+      ...contactEmail(email, message),
     });
-  } catch (error: unknown) {
-    return {
-      error: getErrorMessage(error),
-    };
+    if (error) throw error;
+    return { status: "sent", message: "Message sent. I'll reply by email." };
+  } catch (error) {
+    console.error("Contact form:", error);
+    return FAILED;
   }
-
-  return {
-    data,
-  };
-};
+}

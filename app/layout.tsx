@@ -1,43 +1,46 @@
-import Header from "@/components/header";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import Glow from "@/components/glow";
+import JsonLd from "@/components/json-ld";
+import { SITE_URL, person } from "@/lib/site";
+import { siteGraph } from "@/lib/structured-data";
 import "./globals.css";
-import { Inter } from "next/font/google";
-import ActiveSectionContextProvider from "@/context/active-section-context";
-import Footer from "@/components/footer";
-import ThemeSwitch from "@/components/theme-switch";
-import ThemeContextProvider from "@/context/theme-context";
-import { Toaster } from "react-hot-toast";
 
-const inter = Inter({ subsets: ["latin"] });
+const host = localFont({ src: "./host.woff2", weight: "300 800", variable: "--font", display: "swap" });
 
-export const metadata = {
-  title: "Dhruvil Dhamecha | Senior Full Stack Developer",
-  description:
-    "Senior Full Stack Developer with 2+ years of experience building AI-powered products, real-time systems & SEO-first Next.js applications.",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  authors: [{ name: person.name, url: SITE_URL }],
+  creator: person.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#f6f5fd",
+};
+
+/** Runs before the first paint: sets light or dark, and plays the opening on every load of the home page. */
+const beforePaint = `(function(){var r=document.documentElement;try{r.dataset.mode=localStorage.getItem("mode")||"light";if(location.hash||location.pathname!=="/")r.dataset.intro="off"}catch(e){r.dataset.mode="light"}})()`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="!scroll-smooth">
-      <body
-        className={`${inter.className} bg-gray-50 text-gray-950 relative pt-20 sm:pt-36 dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90`}
-      >
-        <div className="bg-[#fbe2e3] absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#946263]"></div>
-        <div className="bg-[#dbd7fb] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#676394]"></div>
-
-        <ThemeContextProvider>
-          <ActiveSectionContextProvider>
-            <Header />
-            {children}
-            <Footer />
-
-            <Toaster position="top-right" />
-            <ThemeSwitch />
-          </ActiveSectionContextProvider>
-        </ThemeContextProvider>
+    <html lang="en" className={host.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: beforePaint }} />
+      </head>
+      <body>
+        <JsonLd data={siteGraph} />
+        <Glow />
+        {children}
       </body>
     </html>
   );

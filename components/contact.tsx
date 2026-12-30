@@ -1,98 +1,76 @@
-"use client";
+import Link from "next/link";
+import { links, person } from "@/lib/site";
+import ContactForm from "./contact-form";
+import ProfileLinks from "./profile-links";
 
-import React, { useState } from "react";
-import SectionHeading from "./section-heading";
-import { motion } from "framer-motion";
-import { useSectionInView } from "@/lib/hooks";
-import { sendEmail } from "@/actions/sendEmail";
-import SubmitBtn from "./submit-btn";
-import toast from "react-hot-toast";
+const BLOBS = [
+  [2, 150, 60, 330],
+  [3, 520, 230, 300],
+  [2, 860, 90, 320],
+  [3, 300, 250, 220],
+  [4, 700, 40, 240],
+];
+
+const nameText = { x: 500, y: 245, textAnchor: "middle" } as const;
+
+/** The name fills with colour wherever the light is. The light follows the pointer. */
+function GiantName() {
+  return (
+    <div className="wd" aria-hidden="true">
+      <svg viewBox="0 0 1000 290">
+        <defs>
+          <clipPath id="name-shape">
+            <text {...nameText}>Dhruvil</text>
+          </clipPath>
+          <radialGradient id="light">
+            <stop offset="0" stopColor="#fff" />
+            <stop offset=".62" stopColor="#fff" />
+            <stop offset="1" stopColor="#000" />
+          </radialGradient>
+          {[2, 3, 4].map((n) => (
+            <radialGradient key={n} id={`blob-${n}`}>
+              <stop offset="0" stopColor={`var(--w${n})`} />
+              <stop offset="1" stopColor={`var(--w${n})`} stopOpacity="0" />
+            </radialGradient>
+          ))}
+          <mask id="lit" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="290">
+            <circle className="light" cx="500" cy="150" r="210" fill="url(#light)" />
+          </mask>
+        </defs>
+        <text className="unlit" {...nameText}>
+          Dhruvil
+        </text>
+        <g mask="url(#lit)">
+          <g clipPath="url(#name-shape)">
+            <rect width="1000" height="290" fill="var(--w1)" />
+            {BLOBS.map(([color, cx, cy, r]) => (
+              <circle key={cx} className="blob" cx={cx} cy={cy} r={r} fill={`url(#blob-${color})`} />
+            ))}
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 export default function Contact() {
-  const { ref } = useSectionInView("Contact");
-  const [formData, setFormData] = useState({
-    senderEmail: "",
-    message: ""
-  });
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const resetForm = () => {
-    setFormData({
-      senderEmail: "",
-      message: ""
-    });
-  };
-
   return (
-    <motion.section
-      id="contact"
-      ref={ref}
-      className="mb-20 sm:mb-28 w-[min(100%,38rem)] text-center"
-      initial={{
-        opacity: 0,
-      }}
-      whileInView={{
-        opacity: 1,
-      }}
-      transition={{
-        duration: 1,
-      }}
-      viewport={{
-        once: true,
-      }}
-    >
-      <SectionHeading>Contact me</SectionHeading>
-
-      <p className="text-gray-700 -mt-6 dark:text-white/80">
-        Please contact me directly at{" "}
-        <a className="underline" href="mailto:dhruvildhamecha2003.com">
-          dhruvildhamecha2003@gmail.com
-        </a>{" "}
-        or through this form.
-      </p>
-
-      <form
-        className="mt-10 flex flex-col dark:text-black"
-        action={async (formDataObj) => {
-          const { data, error } = await sendEmail(formDataObj);
-
-          if (error) {
-            toast.error(error);
-            return;
-          }
-
-          toast.success("Email sent successfully!");
-          resetForm();
-        }}
-      >
-        <input
-          className="h-14 px-4 rounded-lg borderBlack dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
-          name="senderEmail"
-          type="email"
-          required
-          maxLength={500}
-          placeholder="Your email"
-          value={formData.senderEmail}
-          onChange={handleInputChange}
-        />
-        <textarea
-          className="h-52 my-3 rounded-lg borderBlack p-4 dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
-          name="message"
-          placeholder="Your message"
-          required
-          maxLength={5000}
-          value={formData.message}
-          onChange={handleInputChange}
-        />
-        <SubmitBtn />
-      </form>
-    </motion.section>
+    <section id="contact">
+      <div className="wrap in">
+        <div>
+          <h2 className="h2c">Let&apos;s build something</h2>
+          <ProfileLinks />
+        </div>
+        <ContactForm />
+      </div>
+      <GiantName />
+      <footer className="wrap foot">
+        <span>
+          © {new Date().getFullYear()} {person.name}
+        </span>
+        <Link href="/about">Questions about me</Link>
+        <a href={links.instagram}>System design videos</a>
+      </footer>
+    </section>
   );
 }
