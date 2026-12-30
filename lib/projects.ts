@@ -63,42 +63,6 @@ export const projects: Project[] = [
       "Capking is a caption editor for videos in Indian languages and Hinglish. Dhruvil Dhamecha built the editor, the speech service and the in-browser video export on his own.",
   },
   {
-    slug: "squadexa",
-    name: "Squadexa AI",
-    tagline: "AI tools for writing and checking copy.",
-    builtWith: "Next.js, Python, RAG, GSAP",
-    skills: ["Next.js", "Python", "RAG", "AI/ML", "GSAP"],
-    role: "Full stack developer",
-    url: "https://www.squadexa.ai",
-    why: "Online shops need a lot of product copy, and most AI copy reads like AI wrote it.",
-    did: [
-      "Built the language pipelines with custom tokenisation and RAG",
-      "Shipped the humaniser, plagiarism checker and AI detector",
-      "Built the admin panel",
-    ],
-    alt: "Squadexa AI home page",
-    description:
-      "Squadexa AI is a set of AI tools for writing and checking copy. See how Dhruvil Dhamecha built its RAG pipelines, humaniser, plagiarism checker and AI detector.",
-  },
-  {
-    slug: "casa39",
-    name: "Casa39",
-    tagline: "A shopping assistant for an Italian home store.",
-    builtWith: "Next.js, Python",
-    skills: ["Next.js", "Python", "AI/ML"],
-    role: "Full stack developer",
-    url: "https://www.casa39.it",
-    why: "Choosing tiles and taps raises a lot of questions. The assistant answers them and takes shoppers through to checkout.",
-    did: [
-      "Built the assistant from product search to checkout",
-      "Built the admin panel for leads and conversations",
-      "Made the chatbot easy for the store team to customise",
-    ],
-    alt: "Casa39 online store home page",
-    description:
-      "An AI shopping assistant for the Italian home store Casa39, built by Dhruvil Dhamecha with Next.js and Python. It guides shoppers from search to checkout.",
-  },
-  {
     slug: "voice-agent",
     name: "Voice calling agent",
     tagline: "An AI that answers the phone and knows the company.",
@@ -152,6 +116,42 @@ export const projects: Project[] = [
     alt: "Nimbus automation builder with a phone preview of the reply",
     description:
       "Nimbus is an internal tool that turns Instagram comments and WhatsApp keywords into automatic replies, built by Dhruvil Dhamecha with Next.js, Express, PostgreSQL and Redis.",
+  },
+  {
+    slug: "squadexa",
+    name: "Squadexa AI",
+    tagline: "AI tools for writing and checking copy.",
+    builtWith: "Next.js, Python, RAG, GSAP",
+    skills: ["Next.js", "Python", "RAG", "AI/ML", "GSAP"],
+    role: "Full stack developer",
+    url: "https://www.squadexa.ai",
+    why: "Online shops need a lot of product copy, and most AI copy reads like AI wrote it.",
+    did: [
+      "Built the language pipelines with custom tokenisation and RAG",
+      "Shipped the humaniser, plagiarism checker and AI detector",
+      "Built the admin panel",
+    ],
+    alt: "Squadexa AI home page",
+    description:
+      "Squadexa AI is a set of AI tools for writing and checking copy. See how Dhruvil Dhamecha built its RAG pipelines, humaniser, plagiarism checker and AI detector.",
+  },
+  {
+    slug: "casa39",
+    name: "Casa39",
+    tagline: "A shopping assistant for an Italian home store.",
+    builtWith: "Next.js, Python",
+    skills: ["Next.js", "Python", "AI/ML"],
+    role: "Full stack developer",
+    url: "https://www.casa39.it",
+    why: "Choosing tiles and taps raises a lot of questions. The assistant answers them and takes shoppers through to checkout.",
+    did: [
+      "Built the assistant from product search to checkout",
+      "Built the admin panel for leads and conversations",
+      "Made the chatbot easy for the store team to customise",
+    ],
+    alt: "Casa39 online store home page",
+    description:
+      "An AI shopping assistant for the Italian home store Casa39, built by Dhruvil Dhamecha with Next.js and Python. It guides shoppers from search to checkout.",
   },
   {
     slug: "soni-and-soni",
