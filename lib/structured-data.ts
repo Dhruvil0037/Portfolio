@@ -1,7 +1,7 @@
 import { questions, skills } from "./profile";
 import type { Project } from "./projects";
 import { imageOf } from "./projects";
-import { SITE_URL, links, person } from "./site";
+import { SITE_URL, contactEmail, links, person } from "./site";
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const absolute = (path: string) => `${SITE_URL}${path}`;
@@ -14,6 +14,7 @@ export const siteGraph = {
       "@id": PERSON_ID,
       name: person.name,
       url: SITE_URL,
+      email: contactEmail,
       image: absolute("/img/dhruvil-480.webp"),
       jobTitle: person.role,
       description: person.summary,

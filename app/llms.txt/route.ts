@@ -31,7 +31,8 @@ ${questions.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
 
 ## Links
 
-${contactEmail ? `- Email: ${contactEmail}\n` : ""}- [Contact form](${SITE_URL}/#contact)
+- Email: ${contactEmail}
+- [Contact form](${SITE_URL}/#contact)
 - [CV](${SITE_URL}${links.cv})
 - [LinkedIn](${links.linkedin})
 - [GitHub](${links.github})

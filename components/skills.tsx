@@ -2,19 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { mainSkills, skills } from "@/lib/profile";
+import { skills } from "@/lib/profile";
 import { imageOf, projects } from "@/lib/projects";
 
 export default function Skills() {
   const [picked, setPicked] = useState<string | null>(null);
   const pickedByHand = useRef(false);
-  const [all, setAll] = useState(false);
-  const ordered = [...mainSkills, ...skills.filter((skill) => !mainSkills.includes(skill))];
-
-  // The page got taller or shorter, so everything below has to be measured again.
-  useEffect(() => {
-    dispatchEvent(new Event("layoutchange"));
-  }, [all]);
 
   // While you scroll, the motion code walks the selection along. It stops once you pick one yourself.
   useEffect(() => {
@@ -54,12 +47,8 @@ export default function Skills() {
           )}
         </div>
         <ul className="skp">
-          {ordered.map((skill, i) => (
-            <li
-              key={skill}
-              hidden={!all && i >= mainSkills.length}
-              data-used={projects.some((p) => p.skills.includes(skill)) || undefined}
-            >
+          {skills.map((skill) => (
+            <li key={skill} data-used={projects.some((p) => p.skills.includes(skill)) || undefined}>
               <button
                 aria-pressed={skill === picked}
                 onClick={() => {
@@ -72,9 +61,6 @@ export default function Skills() {
             </li>
           ))}
         </ul>
-        <button className="btn alt more" aria-expanded={all} onClick={() => setAll(!all)}>
-          {all ? "Show my main skills" : `Show all ${skills.length} skills`}
-        </button>
       </div>
     </section>
   );

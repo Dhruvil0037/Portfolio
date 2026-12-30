@@ -1,7 +1,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { $, $$, type Scope, canHover, clamp, lerp } from "./utils";
+import { $, $$, type Scope, canHover, lerp } from "./utils";
 
 /** Big headings rise letter by letter. */
 export function headings() {
@@ -62,7 +62,7 @@ export function skillPills({ signal }: Scope) {
   });
 
   // The selection walks through the skills that have a project behind them.
-  const used = items.filter((item) => item.dataset.used && !item.hidden).map((item) => item.textContent);
+  const used = items.filter((item) => item.dataset.used).map((item) => item.textContent);
   let sent: string | null = null;
   const walkTo = (skill: string | null) => {
     if (skill !== sent) window.dispatchEvent(new CustomEvent("skillwalk", { detail: (sent = skill) }));
@@ -153,48 +153,11 @@ export function timeline(calm: boolean) {
   );
 }
 
-export function contact({ signal, tick }: Scope) {
-  const section = $("#contact");
-  const box = $(".wd", section);
-  const svg = $<SVGSVGElement>("svg", box);
-  const light = $<SVGCircleElement>(".light", box);
-  const blobs = $$<SVGCircleElement>(".blob", box);
-  const at = { x: 500, y: 150, r: 210, toX: 500, toY: 150, held: false };
-
-  gsap.from(section, {
+export function contact() {
+  gsap.from("#contact", {
     scale: 0.9,
     transformOrigin: "50% 100%",
     ease: "none",
-    scrollTrigger: { trigger: section, start: "top bottom", end: "top 45%", scrub: 0.4 },
-  });
-
-  const follow = (e: PointerEvent) => {
-    const r = svg.getBoundingClientRect();
-    at.toX = ((e.clientX - r.x) / r.width) * 1000;
-    at.toY = ((e.clientY - r.y) / r.height) * 290;
-    at.held = true;
-  };
-  box.addEventListener("pointermove", follow, { signal });
-  box.addEventListener("pointerdown", follow, { signal });
-  box.addEventListener("pointerleave", () => (at.held = false), { signal });
-
-  tick((t) => {
-    if (box.getBoundingClientRect().top > innerHeight) return;
-    if (!at.held) {
-      at.toX = 500 + Math.sin(t * 0.7) * 380;
-      at.toY = 150;
-    }
-    at.x += (at.toX - at.x) * 0.12;
-    at.y += (at.toY - at.y) * 0.12;
-    at.r += ((at.held ? 290 : 210) - at.r) * 0.08;
-    light.setAttribute("cx", String(at.x));
-    light.setAttribute("cy", String(at.y));
-    light.setAttribute("r", String(clamp(at.r, 0, 400)));
-    blobs.forEach((blob, i) =>
-      blob.setAttribute(
-        "transform",
-        `translate(${Math.sin(t * 0.5 + i * 2) * 120 + (at.x - 500) * 0.12} ${Math.cos(t * 0.6 + i) * 50})`,
-      ),
-    );
+    scrollTrigger: { trigger: "#contact", start: "top bottom", end: "top 45%", scrub: 0.4 },
   });
 }

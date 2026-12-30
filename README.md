@@ -16,12 +16,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The site runs without any keys. The contact form needs two:
-
-| Variable         | What it does                           |
-| ---------------- | -------------------------------------- |
-| `RESEND_API_KEY` | Sends the contact form email           |
-| `CONTACT_EMAIL`  | The inbox that receives those messages |
+The site runs without any keys. The contact form needs `RESEND_API_KEY` to send email. Messages go to the address in `lib/site.ts`, or to `CONTACT_EMAIL` if you set it.
 
 The other variables in `.env.example` are optional.
 
