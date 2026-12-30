@@ -1484,18 +1484,13 @@ img {
   will-change: transform;
 }
 #lost .z {
-  width: 0.72em;
-  height: 0.72em;
-  overflow: hidden;
-  border: 0.055em solid var(--ink);
-  border-radius: 50%;
-  background: var(--g1);
+  width: 0.74em;
+  height: 0.74em;
 }
-#lost .z img {
+#lost .z svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top;
 }
 #lost p {
   font-size: 21px;
