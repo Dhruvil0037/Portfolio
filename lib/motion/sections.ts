@@ -127,6 +127,10 @@ export function timeline(calm: boolean) {
   }
   const line = $<SVGPathElement>(".drawn", road);
   $$<SVGPathElement>("path", road).forEach((path) => path.setAttribute("d", d));
+  // Place the dot at the top of the line now. The scroll animation only takes over once the section is reached.
+  const dot = $(".dot", road);
+  const track = { path: line, align: line, alignOrigin: [0.5, 0.5] as [number, number] };
+  gsap.set(dot, { motionPath: { ...track, start: 0, end: 0 }, autoAlpha: 1 });
   if (calm) return;
 
   gsap
@@ -135,7 +139,7 @@ export function timeline(calm: boolean) {
       scrollTrigger: { trigger: road, start: "top 60%", end: "bottom 70%", scrub: 0.6 },
     })
     .fromTo(line, { drawSVG: "0%" }, { drawSVG: "100%" }, 0)
-    .to($(".dot", road), { motionPath: { path: line, align: line, alignOrigin: [0.5, 0.5] } }, 0);
+    .to(dot, { motionPath: track }, 0);
   stops.forEach((stop, i) =>
     gsap.from(stop.children, {
       x: narrow ? 0 : i % 2 ? 80 : -80,
