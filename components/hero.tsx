@@ -62,7 +62,7 @@ export default function Hero() {
       </div>
       <div className="hello">
         <div className="face">
-          <Image src="/dhruvil.webp" alt="Dhruvil Dhamecha" width={300} height={300} sizes="150px" preload />
+          <Image src="/img/dhruvil" alt="Dhruvil Dhamecha" width={300} height={300} sizes="150px" preload />
           <Hand />
         </div>
         <h1>Hello, I&apos;m Dhruvil</h1>

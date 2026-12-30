@@ -23,7 +23,7 @@ function whenOpened(then: () => void) {
   const wait = Number(lift.effect?.getTiming().delay ?? 0) - Number(lift.currentTime ?? 0);
   if (wait < -150) return false; // Slow connection: the page is already on show, so don't hide it again.
   setTimeout(then, Math.max(0, wait));
-  setTimeout(() => (root.dataset.intro = "off"), wait + 1300);
+  setTimeout(() => (root.dataset.intro = "off"), wait + 900);
   return true;
 }
 
@@ -111,8 +111,10 @@ export function startMotion() {
   build();
   document.fonts.ready.then(() => !page.signal.aborted && ScrollTrigger.refresh());
   const target = location.hash.slice(1);
-  if (target && document.getElementById(target)) goTo(target, true);
-  else scrollTo(0, 0);
+  if (target && document.getElementById(target)) {
+    goTo(target, true);
+    history.replaceState(null, "", "/"); // So a refresh starts from the top, with the opening.
+  } else scrollTo(0, 0);
   if (!calm && !target) {
     const opened = whenOpened(() => {
       lenis?.start();
@@ -131,7 +133,6 @@ export function startMotion() {
       if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       const id = link.hash.slice(1);
-      history.replaceState(null, "", id === "home" ? "/" : link.hash);
       goTo(id);
       if (link.closest("aside")) document.getElementById("email")?.focus({ preventScroll: true });
     },

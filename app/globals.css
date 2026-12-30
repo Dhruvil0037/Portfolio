@@ -14,7 +14,9 @@
   --g2: #ffc9d1;
   --g3: #ffe3c2;
   --deep: #15122b;
-  --glass: color-mix(in srgb, var(--card) 82%, transparent);
+  /* Phones get a more solid bar instead of a blur, which would cost a redraw on every scrolled frame. */
+  --glass: color-mix(in srgb, var(--card) 94%, transparent);
+  --blur: none;
   --shadow: 0 10px 40px -14px rgb(20 10 60 / 0.4);
   --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
   --expo-in-out: cubic-bezier(0.87, 0, 0.13, 1);
@@ -33,6 +35,13 @@
   --g2: #a24f6c;
   --g3: #7d5fd0;
   --deep: #ffffff;
+}
+
+@media (min-width: 861px) {
+  :root {
+    --glass: color-mix(in srgb, var(--card) 82%, transparent);
+    --blur: blur(14px);
+  }
 }
 
 /* ---------- base ---------- */
@@ -170,6 +179,7 @@ img {
   gap: 4px 6px;
 }
 .mel a {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -206,7 +216,7 @@ img {
   padding: 5px;
   border-radius: 99px;
   background: var(--glass);
-  backdrop-filter: blur(14px);
+  backdrop-filter: var(--blur);
   box-shadow: var(--shadow);
 }
 .nav > a {
@@ -345,14 +355,14 @@ img {
 /* ---------- opening: name blinds ---------- */
 #open {
   --blinds: 4;
-  --lift: 1.5s;
+  --lift: 0.85s;
   position: fixed;
   inset: 0;
   z-index: 90;
   overflow: hidden;
   animation:
     open-ground 0s var(--lift) forwards,
-    open-end 0s 2.7s forwards;
+    open-end 0s 1.7s forwards;
   background: var(--bg);
 }
 [data-intro="off"] #open {
@@ -370,8 +380,8 @@ img {
   --from: -100%;
   --to: 101%;
   animation:
-    blind-in 0.75s calc(var(--i) * 0.045s) var(--expo-out) backwards,
-    blind-out 0.8s calc(var(--lift) + max(var(--i) - 3, 3 - var(--i)) * 0.05s) var(--expo-in-out) forwards;
+    blind-in 0.5s calc(var(--i) * 0.03s) var(--expo-out) backwards,
+    blind-out 0.65s calc(var(--lift) + max(var(--i) - 3, 3 - var(--i)) * 0.03s) var(--expo-in-out) forwards;
 }
 .blind:nth-child(even) {
   --from: 100%;
@@ -492,10 +502,10 @@ img {
   transform: translate3d(36vw, -41svh, -60px) rotate(8deg);
 }
 .fly:nth-child(3) {
-  transform: translate3d(-42vw, 38svh, -40px) rotate(6deg);
+  transform: translate3d(-42vw, 45svh, -40px) rotate(6deg);
 }
 .fly:nth-child(4) {
-  transform: translate3d(30vw, 44svh, -160px) rotate(-7deg);
+  transform: translate3d(30vw, 47svh, -160px) rotate(-7deg);
 }
 .fly:nth-child(5) {
   transform: translate3d(2vw, -52svh, -300px) rotate(4deg);
@@ -541,6 +551,25 @@ img {
   bottom: -6%;
   width: 56%;
   transform-origin: 52% 96%;
+  animation: wave 2.8s 1.4s infinite;
+}
+/* A few waves, then a short rest. */
+@keyframes wave {
+  0%,
+  45%,
+  100% {
+    rotate: 0deg;
+  }
+  6%,
+  18%,
+  30% {
+    rotate: 22deg;
+  }
+  12%,
+  24%,
+  36% {
+    rotate: -10deg;
+  }
 }
 .hello h1 {
   font-size: clamp(46px, 9.2vw, 142px);
@@ -623,6 +652,33 @@ img {
   }
 }
 
+@media (max-width: 420px) {
+  .hello .cta {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .hello .btn {
+    padding: 12px 18px;
+    white-space: nowrap;
+  }
+  .hello .mel {
+    gap: 0;
+  }
+  .hello .mel a {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 420px) and (max-height: 640px) {
+  .hello {
+    padding-top: 0;
+  }
+  .face {
+    width: 72px;
+    margin-bottom: 10px;
+  }
+}
+
 /* ---------- about ---------- */
 #about {
   padding: 40px 0 clamp(80px, 14vw, 200px);
@@ -683,7 +739,7 @@ img {
   transform-origin: 0 0;
   will-change: transform;
 }
-/* --k and --r undo the wall's zoom, so labels, borders and corners stay the same size on screen. */
+/* --k and --r undo the wall's final scale, so labels, borders and corners come out at a normal size. */
 .wg > a {
   position: absolute;
   left: 0;
@@ -1016,7 +1072,7 @@ img {
   padding: 6px;
   border-radius: 99px;
   background: var(--glass);
-  backdrop-filter: blur(14px);
+  backdrop-filter: var(--blur);
   box-shadow: var(--shadow);
   translate: 0 170%;
   visibility: hidden;
@@ -1112,7 +1168,7 @@ img {
   gap: 6px;
   padding: 12px 16px;
   background: var(--glass);
-  backdrop-filter: blur(14px);
+  backdrop-filter: var(--blur);
 }
 .pb strong {
   margin: 0 auto 0 8px;

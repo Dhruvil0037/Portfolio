@@ -41,7 +41,7 @@ The other variables in `.env.example` are optional.
 | `app/`        | Pages, sitemap, robots, llms.txt and metadata             |
 | `actions/`    | The contact form's server action                          |
 
-To add a project, add it to `lib/projects.ts` and put its screenshot in `public/projects/`. Past seven, the project wall zooms out a second time to show them all.
+To add a project, add it to `lib/projects.ts` and put its screenshot in `images/`, then run `npm run images`. Past seven, the project wall zooms out a second time to show them all.
 
 ## License
 

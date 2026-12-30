@@ -28,8 +28,8 @@ export const viewport: Viewport = {
   themeColor: "#f6f5fd",
 };
 
-/** Runs before the first paint: sets light or dark, and plays the opening once per visit. */
-const beforePaint = `(function(){var r=document.documentElement;try{r.dataset.mode=localStorage.getItem("mode")||"light";if(location.hash||location.pathname!=="/"||sessionStorage.getItem("opened"))r.dataset.intro="off";sessionStorage.setItem("opened","1")}catch(e){r.dataset.mode="light"}})()`;
+/** Runs before the first paint: sets light or dark, and plays the opening on every load of the home page. */
+const beforePaint = `(function(){var r=document.documentElement;try{r.dataset.mode=localStorage.getItem("mode")||"light";if(location.hash||location.pathname!=="/")r.dataset.intro="off"}catch(e){r.dataset.mode="light"}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

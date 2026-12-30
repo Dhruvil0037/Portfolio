@@ -15,8 +15,8 @@ const START_WIDE = [
 const START_PHONE = [
   [-0.34, -0.4, -150],
   [0.36, -0.41, -60],
-  [-0.42, 0.38, -40],
-  [0.3, 0.44, -160],
+  [-0.42, 0.45, -40],
+  [0.3, 0.47, -160],
   [0.02, -0.52, -300],
   [0.4, 0.56, -240],
   [-0.1, 0.54, -300],
@@ -51,6 +51,8 @@ export function heroScroll({ signal }: Scope) {
     }),
   );
   gsap.set(ring, { transformOrigin: origin });
+  // The next section rises while the last cards leave, so there is never an empty screen between them.
+  gsap.set("#about", { marginTop: () => -height() * 0.8 });
 
   let front = -1;
   const timeline = gsap.timeline({
@@ -65,7 +67,7 @@ export function heroScroll({ signal }: Scope) {
     },
     onUpdate() {
       const time = timeline.time();
-      hero.classList.toggle("ready", time > 0.46 && time < 1.12);
+      hero.classList.toggle("ready", time > 0.46 && time < 1.02);
       const turn = Number(gsap.getProperty(ring, "rotationY"));
       const facing = cards.map((_, i) => Math.cos(((turn + (i * 360) / cards.length) * Math.PI) / 180));
       const now = facing.indexOf(Math.max(...facing));
@@ -109,8 +111,8 @@ export function heroScroll({ signal }: Scope) {
       { autoAlpha: 1, yPercent: 0, duration: 0.14, ease: "power2.out" },
       0.44,
     )
-    .to(caption, { autoAlpha: 0, yPercent: -60, duration: 0.1 }, 1.1)
-    .to(cards, { y: () => -height() * 1.1, rotationX: 50, stagger: 0.02, duration: 0.3, ease: "power1.in" }, 1.1);
+    .to(caption, { autoAlpha: 0, yPercent: -60, duration: 0.1 }, 0.98)
+    .to(cards, { y: () => -height() * 1.1, rotationX: 50, stagger: 0.02, duration: 0.3, ease: "power1.in" }, 1.02);
 
   cards.forEach((card, i) =>
     gsap.to(card.firstElementChild, {
@@ -138,15 +140,7 @@ export function heroScroll({ signal }: Scope) {
       { signal },
     );
   }
-  $(".face").addEventListener("pointerenter", () => wave(0, 5), { signal });
 }
-
-const wave = (delay: number, repeat: number) =>
-  gsap.fromTo(
-    ".wave",
-    { rotation: -6 },
-    { rotation: 20, duration: 0.17, delay, repeat, yoyo: true, ease: "sine.inOut", overwrite: "auto" },
-  );
 
 export function heroEntrance() {
   const title = SplitText.create(".hello h1", { type: "words,chars", mask: "words" });
@@ -164,20 +158,18 @@ export function heroEntrance() {
     scale: 0,
     rotation: () => gsap.utils.random(-60, 60),
     opacity: 0,
-    stagger: 0.07,
-    duration: 1.2,
+    stagger: 0.06,
+    duration: 1.1,
     ease: "back.out(1.5)",
   });
   gsap.from(".face", { scale: 0.4, duration: 0.9, ease: "elastic.out(1,.6)" });
-  gsap.from(".hello p", { y: 24, opacity: 0, duration: 0.8, delay: 0.3, ease: "expo.out" });
+  gsap.from(".hello > p", { y: 24, opacity: 0, duration: 0.8, delay: 0.15, ease: "expo.out" });
   gsap.from(".hello .btn, .hello .mel a", {
     y: 36,
     opacity: 0,
-    stagger: 0.06,
-    delay: 0.42,
+    stagger: 0.05,
+    delay: 0.25,
     duration: 0.8,
     ease: "back.out(1.8)",
   });
-  gsap.fromTo(".wave", { scale: 0 }, { scale: 1, duration: 0.5, delay: 0.6, ease: "back.out(3)" });
-  wave(0.9, 7);
 }

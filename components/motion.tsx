@@ -1,19 +1,10 @@
 "use client";
 
 import { useLayoutEffect } from "react";
+import { startMotion } from "@/lib/motion";
 
-/** Loads GSAP after the page is readable, then brings the server-rendered sections to life. */
+/** Brings the server-rendered sections to life. The page is already readable before this runs. */
 export default function Motion() {
-  useLayoutEffect(() => {
-    let stop = () => {};
-    let cancelled = false;
-    import("@/lib/motion").then(({ startMotion }) => {
-      if (!cancelled) stop = startMotion();
-    });
-    return () => {
-      cancelled = true;
-      stop();
-    };
-  }, []);
+  useLayoutEffect(() => startMotion(), []);
   return null;
 }

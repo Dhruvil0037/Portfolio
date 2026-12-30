@@ -14,7 +14,7 @@ export const siteGraph = {
       "@id": PERSON_ID,
       name: person.name,
       url: SITE_URL,
-      image: absolute("/dhruvil.webp"),
+      image: absolute("/img/dhruvil-480.webp"),
       jobTitle: person.role,
       description: person.summary,
       worksFor: { "@type": "Organization", name: "Squadkin Technologies", url: "https://www.squadkin.com" },
@@ -56,7 +56,7 @@ export const projectGraph = (project: Project) => ({
       headline: project.tagline,
       description: project.description,
       url: absolute(`/projects/${project.slug}`),
-      image: absolute(imageOf(project)),
+      image: absolute(`${imageOf(project)}-1400.webp`),
       keywords: project.builtWith,
       ...(project.isCode ? { codeRepository: project.url } : { sameAs: project.url }),
       [project.isCode ? "author" : "contributor"]: {

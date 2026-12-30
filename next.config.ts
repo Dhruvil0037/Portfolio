@@ -2,9 +2,14 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  // Images are made ahead of time by scripts/images.mjs, so no visitor waits for a resize.
+  images: { loader: "custom", loaderFile: "./lib/image-loader.ts", imageSizes: [160], deviceSizes: [480, 960, 1400] },
   async headers() {
     return [
+      {
+        source: "/img/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
       {
         source: "/:path*",
         headers: [

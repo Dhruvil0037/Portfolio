@@ -26,17 +26,16 @@ export function about() {
     type: "words",
     aria: "none",
     autoSplit: true,
-    onSplit: ({ words }) =>
-      gsap.fromTo(
-        words,
-        { opacity: 0.14 },
-        {
-          opacity: 1,
-          stagger: 0.1,
-          ease: "none",
-          scrollTrigger: { trigger: ".say", start: "top 78%", end: "bottom 48%", scrub: 0.6 },
-        },
-      ),
+    onSplit: ({ words }) => {
+      // Dimmed up front: this can run again when the font arrives, and unread words must stay dim.
+      gsap.set(words, { opacity: 0.14 });
+      return gsap.to(words, {
+        opacity: 1,
+        stagger: 0.1,
+        ease: "none",
+        scrollTrigger: { trigger: ".say", start: "top 78%", end: "bottom 48%", scrub: 0.6 },
+      });
+    },
   });
   gsap.from(".facts div", {
     y: 70,

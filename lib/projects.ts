@@ -146,7 +146,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const imageOf = (project: Project) => `/projects/${project.slug}.webp`;
+export const imageOf = (project: Project) => `/img/${project.slug}`;
 
 export function neighbours(slug: string) {
   const i = projects.findIndex((p) => p.slug === slug);

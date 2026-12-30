@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { type Project, dayzenDemo, imageOf, neighbours } from "@/lib/projects";
+import { startCaseStudy } from "@/lib/motion/case-study";
 import Icon from "./icon";
 
 type Props = {
@@ -47,17 +48,7 @@ export default function CaseStudy({ project, dialog }: Props) {
   const { previous, next } = neighbours(project.slug);
   const isDialog = Boolean(dialog);
 
-  useEffect(() => {
-    let stop = () => {};
-    let cancelled = false;
-    import("@/lib/motion/case-study").then(({ startCaseStudy }) => {
-      if (!cancelled && root.current) stop = startCaseStudy(root.current, isDialog, setActive);
-    });
-    return () => {
-      cancelled = true;
-      stop();
-    };
-  }, [isDialog]);
+  useEffect(() => startCaseStudy(root.current!, isDialog, setActive), [isDialog]);
 
   const step = (slug: string, direction: 1 | -1) => (e: React.MouseEvent) => {
     if (!dialog || e.metaKey || e.ctrlKey || e.shiftKey) return;

@@ -1,4 +1,4 @@
-import { prefersCalm } from "./utils";
+import { isPhone, prefersCalm } from "./utils";
 
 /** The soft moving background. Colours come from the CSS variables, so light and dark stay in one place. */
 
@@ -78,8 +78,9 @@ export function startGlow(canvas: HTMLCanvasElement) {
   };
   // The glow is blurry anyway, so a small canvas looks the same and costs far less.
   const resize = () => {
-    canvas.width = Math.max(2, innerWidth / 2.5);
-    canvas.height = Math.max(2, canvas.clientHeight / 2.5);
+    const shrink = isPhone() ? 4 : 2.5;
+    canvas.width = Math.max(2, innerWidth / shrink);
+    canvas.height = Math.max(2, canvas.clientHeight / shrink);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(size, canvas.width, canvas.height);
     recolour();

@@ -1,5 +1,11 @@
 import gsap from "gsap";
-import { $, $$, clamp, easeInOut, isPhone, lerp } from "./utils";
+import { $, $$, clamp, isPhone, lerp } from "./utils";
+
+/** Tiles are laid out larger than they end up, so they stay sharp while the wall is zoomed in. */
+const TILE = 720;
+
+/** Gentle at both ends, steady in between. */
+const ease = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
 
 type View = { x: number; y: number; scale: number };
 
@@ -20,9 +26,9 @@ export function projectWall(calm: boolean) {
   const arrange = () => {
     const phone = isPhone();
     const [w, h] = [innerWidth, innerHeight];
-    const tileW = 300;
+    const tileW = TILE;
     const tileH = tileW / (phone ? 1.45 : 1.5);
-    const gap = phone ? 14 : 16;
+    const gap = tileW * 0.05;
     const top = phone ? (twice ? 168 : 138) : Math.min(200, h * 0.235);
     const roomW = w - (phone ? 28 : 60);
     const roomH = h - top - (phone ? 92 : 40);
@@ -71,19 +77,25 @@ export function projectWall(calm: boolean) {
       y: lerp(fromY, toY, t) - lerp(from.y, to.y, along) * scale,
       scale,
     });
+  };
+
+  // Set once per layout. Changing these on every frame would repaint each tile and make the zoom stutter.
+  const setSizes = () => {
+    const { scale } = twice ? layout.all : layout.featured;
     wall.style.setProperty("--r", `${12 / scale}px`);
     wall.style.setProperty("--k", String(1 / scale));
   };
+  setSizes();
 
   const draw = () => {
     const p = state.progress;
     const first = clamp(p / (twice ? 0.52 : 0.86));
-    const second = twice ? easeInOut(clamp((p - 0.62) / 0.34)) : 0;
+    const second = twice ? ease(clamp((p - 0.62) / 0.34)) : 0;
     if (second > 0) look(layout.featured, layout.all, second, layout.middle, layout.middle);
-    else look(layout.inside, layout.featured, easeInOut(first), layout.h / 2, layout.middle);
+    else look(layout.inside, layout.featured, ease(first), layout.h / 2, layout.middle);
     title.style.opacity = String(clamp((first - 0.72) / 0.2));
     wall.classList.toggle("ready", first > 0.9);
-    wall.classList.toggle("far", second > 0.5 && layout.all.scale * 300 < 150);
+    wall.classList.toggle("far", second > 0.5 && layout.all.scale * TILE < 150);
     if (!twice) return;
     count.style.opacity = String(clamp((first - 0.85) / 0.1));
     count.textContent =
@@ -109,6 +121,7 @@ export function projectWall(calm: boolean) {
       scrub: 0.5,
       onRefreshInit: () => {
         layout = arrange();
+        setSizes();
         draw();
       },
     },
