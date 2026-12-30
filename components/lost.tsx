@@ -3,11 +3,19 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-/** The fours lean towards the pointer. The zero is a compass: lost, until you head for "Go home". Tap a digit and it jumps. */
+/** A tilted, wavy top edge, closed at the bottom of the glass. */
+const surface = (level: number, tilt: number, height: number, phase: number) => {
+  let d = "M0 100";
+  for (let x = 0; x <= 100; x += 5) d += `L${x} ${level + ((x - 50) / 50) * tilt + Math.sin(x / 15 + phase) * height}`;
+  return `${d}L100 100Z`;
+};
+
+/** The fours lean towards the pointer. The zero is a glass of colour that tilts with it. Tap one and it jumps or splashes. */
 export default function Lost() {
   const title = useRef<HTMLHeadingElement>(null);
-  const needle = useRef<SVGGElement>(null);
-  const home = useRef<HTMLAnchorElement>(null);
+  const back = useRef<SVGPathElement>(null);
+  const front = useRef<SVGPathElement>(null);
+  const splash = useRef(0);
 
   useEffect(() => {
     if (!title.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -15,9 +23,8 @@ export default function Lost() {
     const state = digits.map(() => ({ x: 0, y: 0, scale: 1, turn: 0 }));
     const pointer = { x: 0, y: 0, live: false };
     const onMove = (e: PointerEvent) => Object.assign(pointer, { x: e.clientX, y: e.clientY, live: true });
-    const compass = { turn: 0, speed: 0 };
+    const liquid = { tilt: 0, speed: 0 };
     let frame = 0;
-    const degrees = (x: number, y: number) => (Math.atan2(y, x) * 180) / Math.PI + 90;
     const tick = (ms: number) => {
       const t = ms / 1000;
       if (!pointer.live) {
@@ -29,14 +36,14 @@ export default function Lost() {
         const dx = pointer.x - (box.x + digit.offsetLeft + digit.offsetWidth / 2);
         const dy = pointer.y - (box.y + digit.offsetTop + digit.offsetHeight / 2);
         if (i === 1) {
-          const button = home.current!.getBoundingClientRect();
-          const [bx, by] = [button.x + button.width / 2, button.y + button.height / 2];
-          const goingHome = document.activeElement === home.current || Math.hypot(pointer.x - bx, pointer.y - by) < 170;
-          const target = goingHome ? degrees(bx - (pointer.x - dx), by - (pointer.y - dy)) : degrees(dx, dy);
-          const off = ((((target - compass.turn) % 360) + 540) % 360) - 180;
-          compass.speed = compass.speed * 0.9 + off * (goingHome ? 0.022 : 0.012);
-          compass.turn += compass.speed;
-          needle.current?.setAttribute("transform", `rotate(${compass.turn} 50 50)`);
+          // The surface swings towards the pointer like something heavy, then settles.
+          const lean = Math.max(-16, Math.min(16, (dx / innerWidth) * 46));
+          liquid.speed = liquid.speed * 0.93 + (lean - liquid.tilt) * 0.018;
+          liquid.tilt += liquid.speed;
+          splash.current *= 0.97;
+          const height = 2.2 + Math.abs(liquid.speed) * 2 + splash.current;
+          back.current?.setAttribute("d", surface(45, liquid.tilt, height, t * 2.4 + 2));
+          front.current?.setAttribute("d", surface(50, liquid.tilt, height, t * 2.4));
           return;
         }
         const near = Math.max(0, 1 - Math.hypot(dx, dy) / (innerWidth * 0.6));
@@ -73,31 +80,30 @@ export default function Lost() {
     <main id="lost">
       <h1 ref={title} aria-label="404, page not found">
         <span onClick={jump}>4</span>
-        <span className="z" onClick={jump}>
+        <span className="z" onClick={() => (splash.current = 9)}>
           <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <clipPath id="glass">
+                <circle cx="50" cy="50" r="41" />
+              </clipPath>
+              <linearGradient id="liquid" x1="0" y1="0" x2="1" y2="1">
+                <stop stopColor="#503ef0" />
+                <stop offset=".6" stopColor="#b06bd8" />
+                <stop offset="1" stopColor="#ff8fa0" />
+              </linearGradient>
+            </defs>
             <circle cx="50" cy="50" r="45" fill="var(--card)" stroke="var(--ink)" strokeWidth="10" />
-            {[0, 90, 180, 270].map((turn) => (
-              <path
-                key={turn}
-                d="M50 15v6"
-                stroke="var(--ink)"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                transform={`rotate(${turn} 50 50)`}
-              />
-            ))}
-            <g ref={needle}>
-              <path d="M50 19 59 50H41z" fill="var(--pop)" />
-              <path d="M50 81 59 50H41z" fill="var(--g2)" />
+            <g clipPath="url(#glass)">
+              <path ref={back} d="M0 45H100V100H0Z" fill="var(--g2)" />
+              <path ref={front} d="M0 50H100V100H0Z" fill="url(#liquid)" />
             </g>
-            <circle cx="50" cy="50" r="4.5" fill="var(--ink)" />
           </svg>
         </span>
         <span onClick={jump}>4</span>
       </h1>
       <p>This page isn&apos;t here. The link may be old.</p>
       <div className="lb3">
-        <Link ref={home} className="btn" href="/">
+        <Link className="btn" href="/">
           Go home
         </Link>
         <Link className="btn alt" href="/#projects">

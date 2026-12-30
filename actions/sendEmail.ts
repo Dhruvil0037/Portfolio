@@ -1,7 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
-import ContactFormEmail from "@/email/contact-form-email";
+import { contactEmail } from "@/email/contact-email";
 
 export type SendResult = { status: "idle" | "sent" | "error"; message: string; field?: "email" | "message" };
 
@@ -31,7 +31,7 @@ export async function sendEmail(_previous: SendResult, form: FormData): Promise<
       to: CONTACT_EMAIL,
       replyTo: email,
       subject: `Portfolio message from ${email}`,
-      react: ContactFormEmail({ email, message }),
+      ...contactEmail(email, message),
     });
     if (error) throw error;
     return { status: "sent", message: "Message sent. I'll reply by email." };
